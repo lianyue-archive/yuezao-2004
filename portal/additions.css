@@ -1,0 +1,113 @@
+body { margin: 0; background: #ecf1f8; }
+.portal-nav { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.portal-stage .portal-photo { min-width: 0; text-align: center; }
+.portal-miniature img { display: block; object-fit: cover; aspect-ratio: 4/3; }
+.portal-site-return { display: flex; width: min(calc(100% - 14px),778px); margin: 8px auto 3px; justify-content: center; gap: 6px; color: #5e697a; }
+.portal-site-return a { text-decoration: underline; }
+.portal-stage .portal-article-copy { font-size: 14px; line-height: 1.65; }
+.portal-article-copy p { margin: 10px 0; }
+.old-prose h2 { color: #254d7f; font-size: 15px; }
+.old-prose p { text-indent: 2em; }
+.district-redaction {
+  width: calc(100% - 2em);
+  height: 3.2em;
+  margin: 10px 0 16px 2em;
+  background: #0c0c0c;
+}
+.archive-fields { width: 100%; border-collapse: collapse; background: #fff; overflow-wrap: anywhere; }
+.archive-fields :is(td,th) { border: 1px solid #b0c4de; padding: 6px 9px; text-align: left; }
+.archive-fields th { color: #264b7b; background: #edf2fa; }
+.archive-fields th:first-child { width: 6em; }
+.archive-fields.listings tbody tr:nth-child(even) td { background: #f4f7fc; }
+.archive-fields.listings td:first-child { white-space: nowrap; }
+.local-rendition { margin: 8px 0 12px; border: 1px solid #aebfda; background: #f8fafe; }
+.local-rendition summary { cursor: pointer; padding: 4px 8px; color: #365d90; }
+.local-rendition video { display: block; width: min(100%,640px); margin: 4px auto; background: #11131a; }
+.catalogue { margin-top: 16px; border: 1px solid #aabedb; }
+.proofing { margin: 10px 0; padding-left: 2.55em; list-style: decimal-leading-zero; font-size: 15px; }
+.proofing li { padding: 2px 0 2px 4px; }
+.plate-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:9px; padding:9px; }
+.plate-grid figure { min-width:0; margin:0; border:1px solid #bdcce0; background:#f8fafd; }
+.plate-grid img { display:block; width:100%; height:auto; aspect-ratio: 5/3; object-fit: contain; background: #dbdfe5; }
+.plate-grid figcaption { display:flex; justify-content:space-between; padding:3px 7px; color:#273e5f; }
+.plate-grid figcaption span { font-family: "Courier New", monospace; }
+.notice-sheet { width:min(100%,560px); min-height:145px; margin:auto; padding:19px 23px; color:#4b2c2b; border:1px solid #ddd6cb; background:#fbfaf6; }
+.notice-sheet hr { background:#a65651; border:none; height:1px; color:#a65651; }
+#portal-effects { position: fixed; inset: 0; isolation: isolate; z-index: 2147483000; pointer-events:none; }
+#portal-fx-tools { position:absolute; z-index: 2147483001; bottom: max(12px,env(safe-area-inset-bottom)); right: max(12px,env(safe-area-inset-right)); display:flex; gap: 5px; pointer-events:auto; }
+#portal-fx-tools button { min-height: 36px; padding: 5px 10px; border: 1px solid #b3c1d5; background:#172b49; color:#fff; font:13px Arial,sans-serif; cursor:pointer; }
+#portal-fx-layer { position:absolute; inset:0; pointer-events:none; }
+.portal-stage[data-moon-beat] :is(.portal-mast, .portal-miniature, .portal-film-still, .portal-feature) {
+  position: relative;
+}
+.moon-impression {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none;
+}
+.portal-miniature > .moon-impression, .portal-film-still > .moon-impression {
+  inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px);
+}
+.moon-overprint { display: none; }
+.portal-stage .moon-type {
+  position: relative; color: transparent !important; text-shadow: none !important;
+}
+.moon-type > .moon-overprint {
+  position: absolute; display: block; left: 0; top: 0; white-space: nowrap;
+  pointer-events: none; color: #203e60; line-height: inherit; text-indent: 0;
+}
+.portal-nav .moon-type > .moon-overprint { inset: 0; align-content: center; color: #f0f4f8; }
+.portal-photo-title.moon-type > .moon-overprint { inset: 3px 0 auto; }
+.portal-ticker b.moon-type > .moon-overprint { left: 6px; }
+.portal-stage:is([data-moon-beat="spread"],[data-moon-beat="spill"],[data-moon-beat="peak"])
+  :is(.portal-box,.portal-ticker,.portal-nav) { overflow: hidden; }
+.portal-stage:is([data-moon-beat="spill"],[data-moon-beat="peak"]) .moon-overprint::after {
+  content: attr(data-ink); position: absolute; inset: 0; color: #4e5867;
+  clip-path: inset(42% 0 26%); transform: translate(5px, 1px); opacity: .82;
+}
+.portal-stage[data-moon-beat="spill"] .portal-mid .portal-list li:nth-child(even) .moon-overprint,
+.portal-stage[data-moon-beat="peak"] .portal-list .moon-overprint {
+  transform: scaleX(1.18); transform-origin: left; letter-spacing: .11em;
+  text-shadow: .8px .2px #98acc3;
+}
+.portal-stage[data-moon-beat="peak"] .portal-mid > .portal-box:first-child .portal-band > .moon-type .moon-overprint {
+  transform: scale(1.63,1.22); transform-origin: left center; font-weight: bold;
+}
+.portal-stage:is([data-moon-beat="spill"],[data-moon-beat="peak"]) .portal-band {
+  background-image: repeating-linear-gradient(0deg, #bdcde1 0px, #d0ddef 1px, #e2e8ef 3px, #dae4ef 4px);
+}
+.portal-stage[data-moon-beat="peak"] .portal-mid .portal-box { border-color: #53677e; }
+.portal-stage[data-moon-beat="peak"] .portal-mid .portal-list li {
+  border-bottom-style: double; background-color: #e6eaef;
+}
+#moon-effects[hidden] { display: none; }
+.moon-fx-controls {
+  position: fixed; z-index: 2147483002; bottom: max(12px,env(safe-area-inset-bottom));
+  right: max(12px,env(safe-area-inset-right)); display: flex; gap: 5px;
+  pointer-events: auto;
+}
+.moon-fx-controls button {
+  min-height: 38px; padding: 5px 11px; border: 1px solid #a4b6ca; background: #182a41;
+  color: #f4f7fa; font: 13px Arial,sans-serif; cursor: pointer;
+}
+.moon-fx-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media(max-width:680px) {
+ .portal-stage { font-size: 13px; }
+ .portal-stage .portal-nav a { font-size: 12px; min-height:38px; }
+ .portal-stage .portal-list time { font-size: 9px; }
+}
+@media(max-width:380px) {
+ .portal-stage .portal-nav a { font-size: 11px; }
+ .portal-ticker div { column-gap: 2px; }
+ .archive-fields :is(td,th) { padding:5px 4px; font-size:13px; }
+ .portal-stage .portal-article > h1 { font-size: 18px; }
+ .district-redaction { height: 6.4em; }
+}
+
+.fiction-disclosure {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 4px 9px;
+  color: #4e5868;
+  font: 12px/1.5 Arial, "Microsoft YaHei", sans-serif;
+}
+.still-record img { display:block; width:100%; max-width:640px; height:auto; margin:6px 0; }

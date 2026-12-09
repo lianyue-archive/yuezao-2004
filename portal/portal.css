@@ -1,0 +1,391 @@
+/* 县信息港的独立样式。尺寸和蓝底参照 2004 档案，字标与建筑照为本项目制作。 */
+.portal-stage {
+  --county-blue: #4372ca;
+  --edge: #a4bad9;
+  --edge-strong: #7f9ec9;
+  --ink: #122945;
+  --link: #17477f;
+  --blue-deep: #235493;
+  --sheet-w: 778px;
+  min-height: 100vh;
+  padding: 0 0 10px;
+  color: var(--ink);
+  background: #ecf1f8;
+  font: 12px/1.55 SimSun, "Songti SC", "宋体", serif;
+}
+.portal-stage *, .portal-stage *::before, .portal-stage *::after { box-sizing: border-box; }
+.portal-stage [hidden] { display: none !important; }
+.portal-stage a { color: var(--link); text-decoration: none; }
+.portal-stage a:hover, .portal-stage a:focus-visible { color: #9b2419; text-decoration: underline; }
+.portal-stage a:focus-visible, .portal-stage button:focus-visible { outline: 2px solid #23518b; outline-offset: 2px; }
+.portal-stage a img { border: 0; }
+.portal-sheet {
+  width: min(100%, var(--sheet-w));
+  margin: 0 auto;
+  border: 1px solid #8da8cf;
+  background: #fff;
+}
+.portal-utility {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  padding: 2px 8px 1px;
+  border-bottom: 1px solid #89a9d2;
+  color: #3f5d83;
+  background: #edf3fa;
+  line-height: 18px;
+}
+.portal-sheet i:not(.portal-counter i) { font-style: normal; }
+.portal-mast {
+  overflow: hidden;
+  background: #d7e9ec;
+  border-bottom: 1px solid #7095b1;
+}
+.portal-mast a, .portal-mast picture, .portal-mast img { display: block; width: 100%; }
+.portal-mast img { height: auto; aspect-ratio: 778 / 110; }
+.portal-stage .portal-mast a:focus-visible { outline-offset: -3px; }
+@media (max-width: 540px) { .portal-mast img { aspect-ratio: 418 / 83; } }
+.portal-nav {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  min-height: 26px;
+  border-top: 1px solid #afc9e8;
+  border-bottom: 1px solid #234e9a;
+  background: var(--county-blue);
+}
+.portal-stage .portal-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 25px;
+  padding-inline: 2px;
+  border-right: 1px solid #28559f;
+  border-left: 1px solid #93b0df;
+  color: #fff;
+  background: linear-gradient(#90b4e9 0,#658fd3 12%,#4876c9 48%,#3664ad 51%,#4071bd 100%);
+  font-weight: bold;
+  letter-spacing: .1em;
+  text-align: center;
+  text-shadow: 1px 1px 0 #224f96;
+}
+.portal-stage .portal-nav a:first-child { border-left: 0; }
+.portal-stage .portal-nav a:last-child { border-right: 0; }
+.portal-stage .portal-nav a[aria-current], .portal-stage .portal-nav a:hover {
+  color: #fff4b5;
+  background: linear-gradient(#80a6e0,#4776cc 47%,#2d58aa 50%,#346ac6);
+  text-decoration: none;
+}
+.portal-ticker {
+  display: flex;
+  align-items: stretch;
+  min-height: 24px;
+  gap: 8px;
+  border-bottom: 1px solid #aebeda;
+  background: #f3f7fc;
+}
+.portal-ticker b {
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  border-right: 1px solid #86a4d2;
+  color: #244f8b;
+  background: linear-gradient(#f4f9fc,#dbe7f7);
+  white-space: nowrap;
+}
+.portal-ticker div { display: flex; align-items: center; gap: 7px; padding-block: 2px; }
+.portal-ticker div span { color: #a1afc1; }
+.portal-ticker time {
+  margin-left: auto;
+  align-self: center;
+  padding-inline: 4px 8px;
+  color: #4b5f7f;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.portal-content { padding: 5px; }
+.portal-content:focus { outline: 0; }
+.portal-grid {
+  display: grid;
+  grid-template-columns: 136px minmax(0,1fr) 147px;
+  min-width: 0;
+  gap: 6px;
+  align-items: start;
+  margin-bottom: 5px;
+}
+.portal-mid, .portal-left, .portal-right { min-width: 0; }
+.portal-box {
+  min-width: 0;
+  margin: 0 0 5px;
+  border: 1px solid var(--edge);
+  background: #fff;
+}
+.portal-box:last-child { margin-bottom: 0; }
+.portal-box-strong { border-color: var(--edge-strong); }
+.portal-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  min-height: 22px;
+  margin: 0;
+  padding: 1px 6px 1px 17px;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid var(--edge);
+  color: #244b84;
+  background: linear-gradient(#eaf0fa 0%,#d6e3f6 84%,#cbdcf3 100%);
+  font: bold 13px/18px SimSun, "Songti SC", "宋体", serif;
+}
+.portal-band::before {
+  position: absolute;
+  top: 7px;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #4770ab;
+  background: #719fd9;
+  box-shadow: inset 1px 1px 0 #bdd4f1;
+  content: "";
+}
+.portal-box-strong .portal-band {
+  color: #1c4a87;
+  background: linear-gradient(#eaf2fa 0%,#cddef6 58%,#b9d1ee 100%);
+}
+.portal-stage .portal-more { font-size: 11px; font-weight: 400; color: #31578d; white-space: nowrap; }
+.portal-list { margin: 0; padding: 2px 6px 3px; list-style: none; }
+.portal-list li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 0 2px 9px;
+  gap: 6px;
+  border-bottom: 1px dotted #cbd6e6;
+}
+.portal-list li::before {
+  position: absolute;
+  top: .92em;
+  left: 1px;
+  width: 3px;
+  height: 3px;
+  background: #6387bd;
+  content: "";
+}
+.portal-list li:last-child { border-bottom: 0; }
+.portal-dates { padding-inline: 8px; }
+.portal-dates li { padding-block: 3px; }
+.portal-list time, .portal-notices time {
+  align-self: center;
+  color: #526a89;
+  font: 10px/1.2 Arial,sans-serif;
+  white-space: nowrap;
+}
+.portal-notices { padding: 5px 7px 4px; }
+.portal-notices p { margin: 0; padding: 3px 0; border-bottom: 1px dotted #bfcde3; }
+.portal-notices p:last-child { border-bottom: 0; }
+.portal-notices time { display: block; margin-top: 3px; text-align: right; }
+.portal-image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 1px 4px;
+  min-height: 24px;
+  border: 1px solid #759fc8;
+  box-shadow: inset 0 1px 0 white;
+  background: linear-gradient(#edf7ff,#c9e9f6 49%,#9fd6e9 50%,#d8eef7);
+}
+.portal-image-link a { letter-spacing: .16em; font-weight: bold; }
+.portal-tv-icon {
+  position: relative;
+  width: 13px;
+  height: 10px;
+  border: 1px solid #4271b0;
+  border-top: 2px solid #456c9d;
+  box-shadow: inset 0 0 0 1px #f9fdff;
+  background: #85bcdf;
+}
+.portal-tv-icon::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 4px;
+  width: 4px;
+  height: 4px;
+  border-left: 1px solid #4777a0;
+  border-top: 1px solid #4777a0;
+  transform: rotate(45deg);
+}
+.portal-feature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 8px;
+  background: #f7fafd;
+}
+.portal-film-still {
+  flex: 0 0 120px;
+  display: block;
+  padding: 2px;
+  border: 1px solid #8da5c7;
+  background: white;
+}
+.portal-film-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  filter: contrast(.96) saturate(.81);
+}
+.portal-feature-copy { min-width: 0; }
+.portal-feature-copy h3 { margin: 0 0 3px; font: bold 16px/1.3 SimSun, "Songti SC", serif; }
+.portal-feature-copy p { margin: 0; color: #3f5976; font-size: 11px; }
+.portal-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.portal-stage .portal-action {
+  display: inline-block;
+  min-height: 21px;
+  padding: 2px 6px;
+  border: 1px solid #91afd5;
+  color: #24518d;
+  background: linear-gradient(#fff,#ebf4fd 48%,#d7e8f8 50%,#e9f4fc);
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.portal-stage .portal-primary {
+  color: white;
+  border-color: #3463a9;
+  background: linear-gradient(#7ca6db,#5a8ad0 48%,#3c65b3 50%,#557fc8);
+  text-shadow: 1px 1px #294d89;
+}
+.portal-stage .portal-action:hover { color: #7a2f1c; }
+.portal-stage .portal-primary:hover { color: #fff0a3; text-shadow: 1px 1px #294d89; }
+.portal-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 6px;
+  background: #f8fafc;
+  padding: 6px 7px 5px;
+}
+.portal-photo {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--link);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+}
+.portal-photo:hover { color: #9b2419; text-decoration: underline; }
+.portal-miniature {
+  display: block;
+  padding: 2px;
+  border: 1px solid #94add0;
+  background: white;
+}
+.portal-miniature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.portal-photo-title { display: block; padding-top: 3px; }
+.portal-footnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  min-height: 25px;
+  padding: 2px 5px;
+  margin: 2px 5px 0;
+  border-top: 2px solid #4372ca;
+  color: #4971a7;
+  background: #e4edf9;
+  text-align: center;
+}
+.portal-footer { padding: 3px 5px 9px; color: #3b5678; text-align: center; }
+.portal-footer p { margin: 2px 0; }
+.portal-countline { line-height: 23px; }
+.portal-counter { display: inline-flex; gap: 1px; margin-inline: 2px; vertical-align: -3px; }
+.portal-counter i {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #275ca3;
+  background: #518fc3;
+  box-shadow: inset 1px 1px #8bb6d9, inset -1px -1px #2c629c;
+  color: white;
+  font: bold 16px/16px "Courier New",monospace;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 1px 1px 0 #32689d;
+}
+.portal-receipt {
+  max-width: 360px;
+  margin: 5px auto 0;
+  padding: 6px;
+  border: 1px solid #a4bad9;
+  background: #edf3fa;
+  color: #234671;
+}
+.portal-crumb {
+  margin: 4px 2px 5px;
+  color: #485f7e;
+}
+.portal-article {
+  min-width: 0;
+  min-height: 190px;
+  border: 1px solid var(--edge);
+  background: white;
+}
+.portal-article > h1 {
+  margin: 9px 10px 7px;
+  color: #173e76;
+  font: bold 20px/1.5 SimSun, "Songti SC", serif;
+  text-align: center;
+}
+.portal-article-meta {
+  margin: 0 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px dotted #92a8c6;
+  color: #536b88;
+  text-align: center;
+}
+.portal-article-copy {
+  min-width: 0;
+  padding: 9px 12px 14px;
+  overflow-wrap: break-word;
+}
+.portal-article-copy img, .portal-article-copy video { max-width: 100%; }
+.portal-article-copy button { cursor: pointer; }
+
+@media (max-width: 680px) {
+  .portal-content:has(> .portal-grid) { display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.7fr);gap:4px; }
+  .portal-grid { display:contents; }
+  .portal-grid + .portal-box { grid-column:1/-1;grid-row:2; }
+  .portal-mid { grid-column: 1 / -1; grid-row: 1; }
+  .portal-left { grid-column: 1;grid-row:3; }
+  .portal-right { grid-column: 2;grid-row:3; }
+  .portal-ticker time { display: none; }
+  .portal-photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .portal-stage .portal-nav a { min-height: 34px; font-size: 11px; line-height: 1.14; letter-spacing: 0; }
+  .portal-ticker div { flex-wrap: wrap; }
+  .portal-film-still { flex-basis: clamp(80px,29vw,120px); }
+  .portal-article-copy { padding-inline: 7px; }
+}
+@media (max-width: 360px) {
+  .portal-stage .portal-nav a { font-size: 10px; }
+  .portal-ticker { gap: 4px; font-size: 11px; }
+  .portal-ticker div { column-gap: 4px; }
+  .portal-feature { gap: 5px; padding-inline: 5px; }
+  .portal-film-still { flex-basis: 74px; }
+  .portal-dates { padding-inline: 4px; }
+}
