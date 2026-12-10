@@ -27,6 +27,17 @@ export function canvas(w, h) {
   return el;
 }
 
+export function fitCanvas(el, container) {
+  const {width, height} = container.getBoundingClientRect();
+  if (width < 40 || height < 40) return false;
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(910000 / (width * height)));
+  const w = Math.round(width * ratio), h = Math.round(height * ratio);
+  if (el.width === w && el.height === h) return false;
+  el.width = w;
+  el.height = h;
+  return true;
+}
+
 function imageSize(img) { return [img.naturalWidth || img.videoWidth || img.width, img.naturalHeight || img.videoHeight || img.height]; }
 
 export function sized(img, area, mode = 'contain') {
@@ -69,21 +80,22 @@ export function type(ctx, text, x, y, size, fillStyle, family = '"Microsoft YaHe
 
 export function lines(ctx, text, cx, cy, width, size, rowHeight, color, weight = 400) {
   ctx.font = weight + ' ' + size + 'px "Microsoft YaHei","PingFang SC",sans-serif';
-  const chars = Array.from(text);
+  const words = text.match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}|[A-Za-z0-9_:-]+|./gsu) || [];
   let line = '', n = 0;
-  for (const ch of chars) {
-    if (ctx.measureText(line + ch).width > width && line) {
-      type(ctx, line, cx, cy + n * rowHeight, size, color, undefined, weight, 'center');
+  for (const word of words) {
+    const punctuation = /^[，。！？；、：）】》]$/u.test(word);
+    if (word==='\n' || (!punctuation&&line&&ctx.measureText(line + word).width>width)) {
+      type(ctx, line.trimEnd(), cx, cy + n * rowHeight, size, color, undefined, weight, 'center');
       n++; line = '';
     }
-    line += ch;
+    if (word!=='\n') line += line ? word : word.trimStart();
   }
-  if (line) type(ctx, line, cx, cy+n*rowHeight, size, color, undefined, weight, 'center');
+  if (line) type(ctx, line.trimEnd(), cx, cy+n*rowHeight, size, color, undefined, weight, 'center');
   return n+1;
 }
 
 export function noisePainter() {
-  const texture = canvas(192, 120);
+  const texture = canvas(232, 212);
   const ink = texture.getContext('2d');
   const raster = ink.createImageData(texture.width, texture.height);
   let last = -1;
@@ -108,7 +120,7 @@ export function noisePainter() {
       ink.putImageData(raster, 0, 0);
     }
     ctx.save();
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     if (vertical) {
       ctx.beginPath();
       ctx.ellipse(area.x+area.w*.51, area.y+area.h*.51, area.w*.56, area.h*.69, 0, 0, TAU);
@@ -176,9 +188,8 @@ export function crt(ctx, img, box, t, gain, noise) {
 
 export function panel(ctx, box, label, paintInside, emphasis = 0) {
   ctx.save();
-  ctx.shadowColor = '#0008';ctx.shadowBlur = 14;ctx.shadowOffsetX = 2;ctx.shadowOffsetY = 4;
-  fill(ctx, '#bcc5d0',box);
-  ctx.shadowBlur = 0;ctx.shadowOffsetY = 0;
+  fill(ctx, '#070a16' + (emphasis > .6 ? '85' : '5a'),frame(box.x+3,box.y+5,box.w,box.h));
+  fill(ctx, '#c5cbd3',box);
   const cap = clamp(box.h*.14,17,31);
   const top = ctx.createLinearGradient(box.x,box.y,box.x+box.w,box.y);
   top.addColorStop(0,emphasis>.5?'#25344b':'#263e5d');top.addColorStop(1,emphasis>.5?'#394559':'#637d9e');
@@ -194,6 +205,46 @@ export function panel(ctx, box, label, paintInside, emphasis = 0) {
   fill(ctx,'#bbc2cf',cross);stroke(ctx,'#565e71',1,cross);
   type(ctx,'×',cross.x+cross.w*.5,cross.y+cross.h*.49,cross.h*.88,'#303c50',undefined,600,'center');
   paintInside?.(frame(box.x+5,box.y+cap+5,box.w-10,box.h-cap-10));
+}
+
+export function trackSignal(ctx, backup, w, h, t, strength, seed) {
+  if (strength <= .02) return;
+  const copy = backup.getContext('2d');
+  copy.clearRect(0,0,w,h);
+  copy.drawImage(ctx.canvas,0,0);
+  const field = Math.floor(t * 23) + seed;
+  const scan = h * (.52 + .35 * Math.sin(t * 2.87));
+  const stripes = Math.floor(6 + strength * 24);
+  ctx.save();
+  for (let i = 0; i < stripes; i++) {
+    const coordinate = (i / stripes) * h;
+    const y = Math.floor(clamp(coordinate + (rand(i * 4.7 + field * .12) - .5) * h * .14, 0, h - 2));
+    const lines = Math.min(h - y, Math.ceil(1 + rand(i * 13.2 + field) * (2 + h * .022) * strength));
+    const skew = Math.sin(i * .67 + t * 6.3) * .52 + (rand(i * .31 + field * .027) - .5) * .72;
+    const lock = Math.exp(-Math.abs(scan - y) / (h * .19));
+    const slip = Math.trunc((skew + lock * .39) * strength * w * .18);
+    const from = Math.round(clamp(y + Math.sin(t * 7.8 + i * 1.16) * lock * h * .033 * strength, 0, h - lines));
+    ctx.drawImage(backup,0,from,w,lines,slip,y,w,lines);
+    if (Math.abs(slip) > 2) {
+      const offset = slip > 0 ? 0 : w + slip;
+      const edge = slip > 0 ? w - slip : 0;
+      ctx.drawImage(backup,edge,from,Math.abs(slip),lines,offset,y,Math.abs(slip),lines);
+    }
+    if (i % 3 === 0) {
+      ctx.globalAlpha = strength * .29;
+      fill(ctx,i % 2 ? '#6b4859' : '#506b90',frame(0,y,w,Math.min(2,lines)));
+      ctx.globalAlpha = 1;
+    }
+  }
+  const loss = ctx.createLinearGradient(0,scan-h*.095,0,scan+h*.095);
+  loss.addColorStop(0,'#11182800');
+  loss.addColorStop(.54,'#101726a0');
+  loss.addColorStop(.56,'#a1afbd83');
+  loss.addColorStop(.58,'#1a223ba0');
+  loss.addColorStop(1,'#15192700');
+  ctx.globalAlpha = strength * .62;
+  fill(ctx,loss,frame(0,scan-h*.095,w,h*.19));
+  ctx.restore();
 }
 
 export function wobble(value, t, speed) { return Math.sin(t*speed)*value + Math.cos(t*speed*.55)*value*.38; }

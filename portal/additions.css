@@ -33,10 +33,20 @@ body { margin: 0; background: #ecf1f8; }
 .plate-grid figcaption span { font-family: "Courier New", monospace; }
 .notice-sheet { width:min(100%,560px); min-height:145px; margin:auto; padding:19px 23px; color:#4b2c2b; border:1px solid #ddd6cb; background:#fbfaf6; }
 .notice-sheet hr { background:#a65651; border:none; height:1px; color:#a65651; }
-#portal-effects { position: fixed; inset: 0; isolation: isolate; z-index: 2147483000; pointer-events:none; }
-#portal-fx-tools { position:absolute; z-index: 2147483001; bottom: max(12px,env(safe-area-inset-bottom)); right: max(12px,env(safe-area-inset-right)); display:flex; gap: 5px; pointer-events:auto; }
-#portal-fx-tools button { min-height: 36px; padding: 5px 10px; border: 1px solid #b3c1d5; background:#172b49; color:#fff; font:13px Arial,sans-serif; cursor:pointer; }
-#portal-fx-layer { position:absolute; inset:0; pointer-events:none; }
+html:has(#portal-effects, #moon-raster) { overflow:hidden; }
+#portal-effects { position: fixed; inset: 0 0 auto; height: 100vh; height: 100dvh; isolation: isolate; z-index: 2147483000; overflow:hidden; overscroll-behavior:contain; touch-action:none; }
+#portal-fx-layer, #moon-raster { position:absolute; inset:0; pointer-events:none; }
+#moon-raster { position:fixed; inset:0 0 auto; display:block; width:100%; height:100vh; height:100dvh; z-index:2147483000; }
+#portal-fx-tools, .moon-fx-controls {
+  position: absolute; z-index: 2147483001;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)); right: calc(8px + env(safe-area-inset-right, 0px));
+  display: flex; gap: 6px;
+}
+#portal-fx-tools button, .moon-fx-controls button {
+  min-height:44px; padding: 5px 10px; border:1px solid #8e9bb1; border-radius:1px;
+  background:#172a43; color:#f4f6fa; font:13px/1.2 Arial,"Microsoft YaHei",sans-serif; cursor:pointer;
+}
+#portal-fx-tools button:focus-visible, .moon-fx-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .portal-stage[data-moon-beat] :is(.portal-mast, .portal-miniature, .portal-film-still, .portal-feature) {
   position: relative;
 }
@@ -52,7 +62,7 @@ body { margin: 0; background: #ecf1f8; }
   position: relative; color: transparent !important; text-shadow: none !important;
 }
 .moon-type > .moon-overprint {
-  position: absolute; display: block; left: 0; top: 0; white-space: nowrap;
+  position: absolute; display: block; left: 0; top: 0; white-space: nowrap; max-width:100%; overflow:hidden;
   pointer-events: none; color: #203e60; line-height: inherit; text-indent: 0;
 }
 .portal-nav .moon-type > .moon-overprint { inset: 0; align-content: center; color: #f0f4f8; }
@@ -80,16 +90,7 @@ body { margin: 0; background: #ecf1f8; }
   border-bottom-style: double; background-color: #e6eaef;
 }
 #moon-effects[hidden] { display: none; }
-.moon-fx-controls {
-  position: fixed; z-index: 2147483002; bottom: max(12px,env(safe-area-inset-bottom));
-  right: max(12px,env(safe-area-inset-right)); display: flex; gap: 5px;
-  pointer-events: auto;
-}
-.moon-fx-controls button {
-  min-height: 38px; padding: 5px 11px; border: 1px solid #a4b6ca; background: #182a41;
-  color: #f4f7fa; font: 13px Arial,sans-serif; cursor: pointer;
-}
-.moon-fx-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.moon-fx-controls { position: fixed; z-index:2147483002; }
 @media(max-width:680px) {
  .portal-stage { font-size: 13px; }
  .portal-stage .portal-nav a { font-size: 12px; min-height:38px; }

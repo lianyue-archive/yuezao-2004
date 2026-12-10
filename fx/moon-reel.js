@@ -1,3 +1,5 @@
+import {fitCanvas,frame,noisePainter,rand,ruled,smooth} from './paint.js?v=3';
+
 const atlasUrl = "media/portal/moon-stills.webp";
 const soundUrl = "media/fx/moon-scare.mp3";
 const words = ["恢复良好", "症状消失", "全部康复"];
@@ -164,6 +166,31 @@ function markLine(row, t, beat) {
   }
 }
 
+function spillSignal(canvas, ctx, noise, sheet, t) {
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const amount=smooth(t,4.36,6.05)*(1-smooth(t,6.30,6.96));
+  if (amount<=.01 || w<40 || h<40) return;
+  const field=Math.floor(t*15);
+  const upright=h>w;
+  const plate=srcRect(t<5.65?'scan':'warped');
+  const size=upright?w*.92:h*.88;
+  const y=h*(upright?.23:.11),x=(w-size)*.5;
+  const traces=Math.floor(2+amount*13);
+  for (let i=0;i<traces;i++) {
+    const row=h*((i+.43)/traces)+(rand(i*3.8+field*.09)-.5)*h*.095;
+    const slip=w*(rand(i*8.23+field*.03)-.5)*amount*.26;
+    const high=h*(.007+.042*amount*rand(i*.16+field*.052));
+    ctx.save();ctx.beginPath();ctx.rect(0,row,w,high);ctx.clip();
+    ctx.globalAlpha=amount*.68;
+    ctx.fillStyle='#253149';ctx.fillRect(0,row,w,high);
+    drawCrop(ctx,sheet,plate,x+slip,y,size,h*(upright?.61:.80));
+    ctx.restore();
+  }
+  noise(ctx,t,frame(0,0,w,h),amount*.15);
+  ruled(ctx,t,w,h,amount*.52);
+}
+
 export function playMoonEnding({stage = document.querySelector(".portal-stage"), muted = false, volume = 1} = {}) {
   if (!stage?.querySelector(".portal-content > .portal-grid") || document.querySelector("#moon-effects")) return;
   const sheet = prepareMoonEnding();
@@ -180,6 +207,15 @@ export function playMoonEnding({stage = document.querySelector(".portal-stage"),
   }
   if (banner) prints.push(makePrint(stage.querySelector(".portal-mast"), banner, "mast", 0));
 
+  const raster=document.createElement('canvas');
+  raster.id='moon-raster';
+  raster.setAttribute('aria-hidden','true');
+  const signal=raster.getContext('2d');
+  const noise=noisePainter();
+  let needsSize=true;
+  const monitor=new ResizeObserver(()=>{needsSize=true;});
+  monitor.observe(raster);
+  document.body.append(raster);
   const controls = document.createElement("div");
   controls.id = "moon-effects";
   controls.className = "moon-fx-controls";
@@ -225,6 +261,8 @@ export function playMoonEnding({stage = document.querySelector(".portal-stage"),
     window.removeEventListener("keydown", onKey);
     document.removeEventListener("visibilitychange", visibility);
     preference.removeEventListener("change", onPreference);
+    monitor.disconnect();
+    raster.remove();
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
@@ -247,8 +285,10 @@ export function playMoonEnding({stage = document.querySelector(".portal-stage"),
           : elapsed < 5.99 ? "spill" : elapsed < 6.43 ? "peak" : elapsed < 7.01 ? "return" : "clear";
         stage.dataset.moonBeat = beat;
         controls.hidden = beat === "quiet";
+        if (needsSize) {needsSize=false;fitCanvas(raster,raster);}
         for (const row of rows) markLine(row, elapsed, beat);
         for (const print of prints) printPhoto(print, sheet, elapsed, beat);
+        if (signal) spillSignal(raster,signal,noise,sheet,elapsed);
       }
     }
     request = requestAnimationFrame(tick);

@@ -145,7 +145,7 @@ function watchMoonEnding(collapse, video) {
   if (quietSound()) video.muted = true;
   if (read(moonSeen)) return;
   video.addEventListener("play", () => {
-    if (!quietMotion()) import(window.ARG_PATH("fx/moon-reel.js?home=2")).then(reel => reel.prepareMoonEnding()).catch(() => {});
+    if (!quietMotion()) import(window.ARG_PATH("fx/moon-reel.js?v=3")).then(reel => reel.prepareMoonEnding()).catch(() => {});
   }, { once:true });
   video.addEventListener("ended", () => {
     if (!video.ended || !collapse.open || read(moonSeen)) return;
@@ -164,7 +164,7 @@ async function showMoonHome(stage) {
   let left = false;
   window.addEventListener("pagehide", () => { left = true; }, { once:true });
   try {
-    const reel = await import(window.ARG_PATH("fx/moon-reel.js?home=2"));
+    const reel = await import(window.ARG_PATH("fx/moon-reel.js?v=3"));
     if (left || quietMotion()) return;
     const level = params.has("level") ? Number(params.get("level")) : 1;
     reel.playMoonEnding({stage, muted:quietSound(), volume:Number.isFinite(level) ? Math.max(0, Math.min(1, level)) : 1});
@@ -176,7 +176,7 @@ async function showMoonHome(stage) {
 async function begin() {
   if (starting) return;
   starting = true;
-  const reduced = params.has("reduced") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = quietMotion();
   if (reduced) {
     write(key,"");
     write(seenKey,"1");
@@ -184,7 +184,7 @@ async function begin() {
   }
   let reels;
   try {
-    reels = await import(window.ARG_PATH("fx/reels.js"));
+    reels = await import(window.ARG_PATH("fx/reels.js?v=3"));
   } catch {
     write(key, "");
     return;
@@ -197,10 +197,13 @@ async function begin() {
   tools.id = "portal-fx-tools";
   const mute = document.createElement("button");
   const skip = document.createElement("button");
-  let muted = params.has("silent");
+  let muted = quietSound();
   let stop;
   let closed = false;
+  const wasInert=stage.inert;
   mute.type = skip.type = "button";
+  tools.setAttribute("role","group");
+  tools.setAttribute("aria-label","演出播放控制");
   mute.textContent = muted ? "开启声音" : "静音";
   skip.textContent = "跳过异常演出";
   function finish() {
@@ -209,6 +212,7 @@ async function begin() {
     stop?.();
     write(key, "");
     write(seenKey, "1");
+    stage.inert=wasInert;
     overlay.remove();
     window.removeEventListener("pagehide", finish);
     window.removeEventListener("keydown", keyClose);
@@ -225,8 +229,14 @@ async function begin() {
   tools.append(mute, skip);
   overlay.append(host, tools);
   document.body.append(overlay);
+  stage.inert=true;
   window.addEventListener("pagehide", finish);
   window.addEventListener("keydown", keyClose);
-  try { stop = reels.play("portal", host, {source:stage, muted, reduced, onDone:finish}); }
+  try {
+    stop = reels.play("portal", host, {source:stage, muted, reduced, onDone:finish,onSoundState:silent=>{
+      muted=silent;
+      mute.textContent=silent?"开启声音":"静音";
+    }});
+  }
   catch { finish(); }
 }
