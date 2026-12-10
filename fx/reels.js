@@ -1,5 +1,5 @@
 import {canvas,clamp,crt,draw,fill,fitCanvas,frame,lines,loaded,noisePainter,panel,picture,rand,ruled,sized,smooth,stroke,trackSignal,type,wobble} from './paint.js?v=3';
-import {finalScene,pageAudio,prepareFinale} from './finale.js?v=3';
+import {finalScene,pageAudio,prepareFinale} from './finale.js?v=4';
 
 const cap = {
   phone: '通话记录截图',
@@ -283,7 +283,7 @@ function pageFallback(source,w,h) {
 
 const setup = {
   phone(poster){return {poster:picture(poster || archive+'blank-call-log.webp')};},
-  stairs(poster,images){return {images:[images?.[0]||archive+'stairs-modern.webp',images?.[1]||archive+'stairs-county.webp'].map(picture)};},
+  stairs(poster,images){return {images:[images?.[0]||archive+'stairs-modern.webp',images?.[1]||archive+'stairs-county-aligned.webp'].map(picture)};},
   portal(poster,images){return {images:[images?.[0]||portal+'sanxia-forbidden.webp',images?.[1]||portal+'sanxia-open.webp'].map(picture)};},
   finale:prepareFinale
 };

@@ -8,6 +8,8 @@ const seenKey = "yuezao-2004.passage-shown";
 const backKey = "yuezao-2004.return-file";
 const moonSeen = "yuezao-2004.moon-home-shown";
 const moonPending = "yuezao-2004.moon-home-pending";
+const runKey = 'yuezao-2004.run';
+const requestedRun = 'yuezao-2004.requested-run';
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 const home = !!document.querySelector(".portal-content > .portal-grid");
 const visit = params.get("return");
@@ -22,20 +24,30 @@ const write = (name,value) => {
 };
 const from = params.get("from");
 const originPage = /^(?:post-[1-5]|file-0[1-4]|last)$/.test(from || '') ? from : '';
-const restart = params.get('restart');
 function filmBookmark(name, value) {
   try {
     if (value === undefined) return localStorage.getItem(name);
     if (value) localStorage.setItem(name,value); else localStorage.removeItem(name);
   } catch {}
 }
-if (originPage && /^[0-9a-z]{1,16}$/.test(restart || '') && filmBookmark('yuezao-2004.run') !== restart) {
-  [key,seenKey,backKey,moonSeen,moonPending].forEach(name=>write(name,''));
-  for (const film of ['moon','sanxia']) {
-    filmBookmark('yuezao-2004.film.'+film,'');
-    filmBookmark('yuezao-2004.film.'+film+'.open','');
+const validRestart = /^[0-9a-z]{1,16}$/;
+const incomingRun = params.get('restart') || '';
+const sharedRun = filmBookmark(requestedRun) || '';
+const restart = validRestart.test(sharedRun) ? sharedRun : (originPage ? incomingRun : '');
+if (validRestart.test(restart)) {
+  // Bookmarks are shared by the browser. The return route and the completed
+  // performances belong to each tab, including tabs opened by typing the address.
+  if (read(runKey) !== restart) {
+    [key,seenKey,backKey,moonSeen,moonPending].forEach(name=>write(name,''));
+    write(runKey,restart);
   }
-  filmBookmark('yuezao-2004.run',restart);
+  if (filmBookmark(runKey) !== restart) {
+    for (const film of ['moon','sanxia']) {
+      filmBookmark('yuezao-2004.film.'+film,'');
+      filmBookmark('yuezao-2004.film.'+film+'.open','');
+    }
+    filmBookmark(runKey,restart);
+  }
 }
 if (visit || originPage) {
   write("yuezao-2004.quiet", params.has("silent") ? "1" : "");

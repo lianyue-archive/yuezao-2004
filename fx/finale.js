@@ -5,7 +5,7 @@ const voicesAt = [10.60,12.98,16];
 const defaultClosing = ['电视机没插电，可它还在亮。','全屋噪点，关不掉，也逃不掉。','外面有人声，在念我写的字。'];
 const feeds = [
   ['家庭合照','archive/family.webp'],['草图 01','archive/sketch-01.webp'],['草图 02','archive/sketch-02.webp'],
-  ['草图 03','archive/sketch-03.webp'],['楼道照片 B','archive/stairs-county.webp'],['县邮电综合大楼','portal/post.webp'],
+  ['草图 03','archive/sketch-03.webp'],['楼道照片 B','archive/stairs-county-aligned.webp'],['县邮电综合大楼','portal/post.webp'],
   ['南关商业街','portal/shop.webp'],['人民公园','portal/deer.webp'],['县一中','portal/classroom.webp'],
   ['月噪林场','archive/matchbox.webp'],['小学评语单','archive/report.webp'],['手机截图','archive/device-phone.webp'],
   ['04-SX-01','portal/sanxia-open.webp'],['04-SX-01','portal/sanxia-forbidden.webp'],['04-SX-01','portal/sanxia-rollcall.webp'],
